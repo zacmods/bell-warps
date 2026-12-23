@@ -1,0 +1,27 @@
+{
+	"schemaVersion": 1,
+	"id": "bellwarps",
+	"version": "${version}",
+	"name": "Bell Warps",
+	"description": "Ring village bells to save them as warp points, then teleport between them from a menu. Sneak + right-click a bell or press B to open the menu.",
+	"authors": [
+		"You"
+	],
+	"license": "MIT",
+	"icon": "assets/bellwarps/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.bellwarps.BellWarps"
+		],
+		"client": [
+			"com.bellwarps.client.BellWarpsClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.4",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}
