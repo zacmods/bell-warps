@@ -23,7 +23,7 @@ public class BellWarpsClient implements ClientModInitializer {
 
 	public static final KeyMapping OPEN_MENU = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 			"key.bellwarps.open_menu",
-			InputConstants.Type.KEYBOARD,
+			InputConstants.Type.KEYSYM,
 			GLFW.GLFW_KEY_B,
 			CATEGORY
 	));
