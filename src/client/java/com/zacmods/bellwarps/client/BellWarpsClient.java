@@ -1,7 +1,7 @@
 package com.zacmods.bellwarps.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
-import org.lwjgl.sdl.SDLScancode;
+import org.lwjgl.glfw.GLFW;
 
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
@@ -24,7 +24,7 @@ public class BellWarpsClient implements ClientModInitializer {
 	public static final KeyMapping OPEN_MENU = KeyMappingHelper.registerKeyMapping(new KeyMapping(
 			"key.bellwarps.open_menu",
 			InputConstants.Type.KEYBOARD,
-			SDLScancode.SDL_SCANCODE_B,
+			GLFW.GLFW_KEY_B,
 			CATEGORY
 	));
 
