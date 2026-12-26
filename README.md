@@ -1,6 +1,6 @@
 # Bell Warps
 
-By **ZacMods**. A Fabric mod for Minecraft Java Edition 26.4 and 26.4.1 that turns bells into warp points.
+By **ZacMods**. A Fabric mod for Minecraft Java Edition 26.1, 26.1.1 or 26.1.2 that turns bells into warp points.
 
 ## How it plays
 
@@ -29,9 +29,9 @@ Bells can't be crafted, so in survival nearly every bell you find will be a vill
 
 ## Requirements
 
-- Minecraft Java 26.4 or 26.4.1
-- Fabric Loader 0.20.1+
-- [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) (0.169.4+26.4 or newer)
+- Minecraft Java 26.1, 26.1.1 or 26.1.2
+- Fabric Loader 0.18.4+
+- [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) (0.145.1+26.1 or newer)
 - Java 25
 
 The mod must be installed on **both** the client and the server (or just the client in singleplayer).
@@ -45,7 +45,7 @@ You need JDK 25. From this folder run:
 gradlew.bat build      # Windows
 ```
 
-The mod jar is written to `build/libs/bell-warps-1.0.0+26.4.jar` (ignore the `-sources` jar). Put it in your `.minecraft/mods` folder along with Fabric API.
+The mod jar is written to `build/libs/bell-warps-1.0.0+26.1.jar` (ignore the `-sources` jar). Put it in your `.minecraft/mods` folder along with Fabric API.
 
 To test in a dev client: `./gradlew runClient`.
 
