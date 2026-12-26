@@ -1,4 +1,4 @@
-package com.bellwarps;
+package com.zacmods.bellwarps;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;

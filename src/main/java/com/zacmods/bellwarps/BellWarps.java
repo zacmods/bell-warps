@@ -1,4 +1,4 @@
-package com.bellwarps;
+package com.zacmods.bellwarps;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,25 +17,14 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.level.block.Blocks;
 
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
-import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 
-import com.bellwarps.network.BellWarpsPayloads;
+import com.zacmods.bellwarps.network.BellWarpsPayloads;
 
 public class BellWarps implements ModInitializer {
 	public static final String MOD_ID = "bellwarps";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
-
-	/** Bells a player has rung. Saved with the player's data and kept when they die. */
-	public static final AttachmentType<List<BellWarp>> WARPS = AttachmentRegistry.create(
-			id("warps"),
-			builder -> builder
-					.initializer(List::of)
-					.persistent(BellWarp.CODEC.listOf())
-					.copyOnDeath()
-	);
 
 	public static BellWarpsConfig config = new BellWarpsConfig();
 
@@ -129,12 +118,13 @@ public class BellWarps implements ModInitializer {
 
 	// ---- Warp list helpers ----
 
+	/** Bells a player has rung. Stored per world in BellWarpsData and kept when they die. */
 	public static List<BellWarp> getWarps(ServerPlayer player) {
-		return player.getAttachedOrCreate(WARPS);
+		return BellWarpsData.get(player.level().getServer()).getWarps(player.getUUID());
 	}
 
 	public static void setWarps(ServerPlayer player, List<BellWarp> warps) {
-		player.setAttached(WARPS, List.copyOf(warps));
+		BellWarpsData.get(player.level().getServer()).setWarps(player.getUUID(), warps);
 	}
 
 	public static BellWarp find(ServerPlayer player, Identifier dimension, BlockPos pos) {

@@ -1,4 +1,4 @@
-package com.bellwarps.client;
+package com.zacmods.bellwarps.client;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import org.lwjgl.sdl.SDLScancode;
@@ -15,8 +15,8 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.event.player.UseBlockCallback;
 
-import com.bellwarps.BellWarps;
-import com.bellwarps.network.BellWarpsPayloads;
+import com.zacmods.bellwarps.BellWarps;
+import com.zacmods.bellwarps.network.BellWarpsPayloads;
 
 public class BellWarpsClient implements ClientModInitializer {
 	public static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(BellWarps.id("bellwarps"));

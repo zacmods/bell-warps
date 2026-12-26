@@ -1,4 +1,4 @@
-package com.bellwarps.client;
+package com.zacmods.bellwarps.client;
 
 import java.util.List;
 
@@ -14,8 +14,8 @@ import net.minecraft.resources.Identifier;
 
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 
-import com.bellwarps.BellWarp;
-import com.bellwarps.network.BellWarpsPayloads;
+import com.zacmods.bellwarps.BellWarp;
+import com.zacmods.bellwarps.network.BellWarpsPayloads;
 
 /**
  * Lists the player's bells with Warp / Rename / Remove buttons, a page at a time.

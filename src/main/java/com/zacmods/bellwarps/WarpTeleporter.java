@@ -1,4 +1,4 @@
-package com.bellwarps;
+package com.zacmods.bellwarps;
 
 import java.util.Map;
 import java.util.UUID;
@@ -34,6 +34,8 @@ public final class WarpTeleporter {
 	}
 
 	public static void teleport(ServerPlayer player, BellWarp warp) {
+		if (!player.isAlive() || player.isRemoved()) return;
+
 		BellWarpsConfig config = BellWarps.config;
 		Identifier currentDimension = player.level().dimension().identifier();
 

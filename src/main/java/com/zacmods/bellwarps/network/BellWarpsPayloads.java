@@ -1,4 +1,4 @@
-package com.bellwarps.network;
+package com.zacmods.bellwarps.network;
 
 import java.util.List;
 
@@ -12,8 +12,8 @@ import net.minecraft.resources.Identifier;
 
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 
-import com.bellwarps.BellWarp;
-import com.bellwarps.BellWarps;
+import com.zacmods.bellwarps.BellWarp;
+import com.zacmods.bellwarps.BellWarps;
 
 /**
  * All packets the mod sends. "Clientbound" goes server to client, "serverbound" goes client to server.
