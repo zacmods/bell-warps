@@ -133,8 +133,8 @@ public class BellWarpScreen extends Screen {
 	}
 
 	@Override
-	public void extractBackground(GuiGraphicsExtractor graphics) {
-		super.extractBackground(graphics);
+	public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+		super.extractBackground(graphics, mouseX, mouseY, delta);
 
 		// Row backgrounds go here so the buttons and text draw on top of them.
 		int first = this.page * this.rowsPerPage;
@@ -148,11 +148,11 @@ public class BellWarpScreen extends Screen {
 	}
 
 	@Override
-	public void extractRenderState(GuiGraphicsExtractor graphics) {
+	public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
 		int first = this.page * this.rowsPerPage;
 		int last = Math.min(this.warps.size(), first + this.rowsPerPage);
 
-		super.extractRenderState(graphics);
+		super.extractRenderState(graphics, mouseX, mouseY, delta);
 
 		graphics.centeredText(this.font, this.title.getString(), this.width / 2, 12, GOLD);
 		graphics.centeredText(this.font,
