@@ -1,0 +1,58 @@
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+// Shared settings (mod version, Minecraft and Forge versions) live in the root gradle.properties.
+def shared = new Properties()
+file('../gradle.properties').withInputStream { shared.load(it) }
+
+version = shared.version
+group = shared.group
+
+base {
+	archivesName = "${shared.archives_base_name}-forge"
+}
+
+java {
+	toolchain.languageVersion = JavaLanguageVersion.of(25)
+	withSourcesJar()
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+	options.release = 25
+}
+
+// The shared code and resources are compiled into this jar too.
+sourceSets.main.java.srcDir file('../common/src/main/java')
+sourceSets.main.resources.srcDir file('../common/src/main/resources')
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${shared.minecraft_version}-${shared.forge_version}")
+}
+
+processResources {
+	def props = [
+			version      : project.version,
+			forge_version: shared.forge_version,
+	]
+	inputs.properties props
+
+	filesMatching('META-INF/mods.toml') {
+		expand props
+	}
+}
+
+jar {
+	from(file('../LICENSE')) {
+		rename { "${it}_${shared.archives_base_name}" }
+	}
+}

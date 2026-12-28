@@ -18,12 +18,30 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Build
+      - name: Show the newest NeoForge and Forge builds for this Minecraft version
+        continue-on-error: true
+        run: |
+          MC=$(grep '^minecraft_version=' gradle.properties | cut -d= -f2)
+          echo "NeoForge for $MC:"
+          curl -fsS https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml \
+            | grep -o "<version>${MC}\.[^<]*</version>" | tail -n 5 || true
+          echo "Forge for $MC:"
+          curl -fsS https://maven.minecraftforge.net/net/minecraftforge/forge/maven-metadata.xml \
+            | grep -o "<version>${MC}-[^<]*</version>" | tail -n 5 || true
+
+      - name: Build Fabric and NeoForge
         run: |
           chmod +x gradlew
           ./gradlew build --stacktrace
 
+      - name: Build Forge
+        run: ./gradlew -p forge build --stacktrace
+
       - uses: actions/upload-artifact@v4
         with:
           name: bell-warps
-          path: build/libs/*.jar
+          path: |
+            fabric/build/libs/*.jar
+            neoforge/build/libs/*.jar
+            forge/build/libs/*.jar
+            !**/*-sources.jar
