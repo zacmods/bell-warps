@@ -1,0 +1,31 @@
+{
+	"schemaVersion": 1,
+	"id": "bellwarps",
+	"version": "${version}",
+	"name": "Bell Warps",
+	"description": "Ring village bells to save them as warp points, then teleport between them from a menu. Sneak + right-click a bell or press B to open the menu.",
+	"authors": [
+		"ZacMods"
+	],
+	"contact": {
+		"sources": "https://github.com/zacmods/bell-warps",
+		"issues": "https://github.com/zacmods/bell-warps/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/bellwarps/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.zacmods.bellwarps.fabric.BellWarpsFabric"
+		],
+		"client": [
+			"com.zacmods.bellwarps.fabric.client.BellWarpsFabricClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.3-",
+		"java": ">=25",
+		"fabric-api": ">=0.170.0"
+	}
+}
