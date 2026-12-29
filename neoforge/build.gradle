@@ -1,0 +1,19 @@
+plugins {
+	id 'net.neoforged.moddev'
+}
+
+neoForge {
+	version = neoforge_version
+}
+
+processResources {
+	def props = [
+			version          : project.version,
+			neoforge_version : neoforge_version,
+	]
+	inputs.properties props
+
+	filesMatching('META-INF/neoforge.mods.toml') {
+		expand props
+	}
+}

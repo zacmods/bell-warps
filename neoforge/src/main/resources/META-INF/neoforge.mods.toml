@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "MIT"
+issueTrackerURL = "https://github.com/zacmods/bell-warps/issues"
+
+[[mods]]
+modId = "bellwarps"
+version = "${version}"
+displayName = "Bell Warps"
+displayURL = "https://github.com/zacmods/bell-warps"
+logoFile = "assets/bellwarps/icon.png"
+authors = "ZacMods"
+description = '''Ring village bells to save them as warp points, then teleport between them from a menu. Sneak + right-click a bell or press B to open the menu.'''
+
+[[dependencies.bellwarps]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.bellwarps]]
+modId = "minecraft"
+type = "required"
+versionRange = "[26.2,26.3)"
+ordering = "NONE"
+side = "BOTH"

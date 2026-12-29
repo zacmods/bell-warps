@@ -1,0 +1,7 @@
+plugins {
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
+// Forge is built separately from Fabric and NeoForge so their build tools can't clash.
+// From the repository root: ./gradlew -p forge build
+rootProject.name = 'bell-warps-forge'
