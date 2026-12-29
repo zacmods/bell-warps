@@ -1,6 +1,6 @@
 # Bell Warps
 
-By **ZacMods**. A Fabric mod for Minecraft Java Edition 26.1, 26.1.1 or 26.1.2 that turns bells into warp points.
+By **ZacMods**. A mod for Minecraft Java Edition 26.1, 26.1.1 or 26.1.2, for Fabric, NeoForge and Forge, that turns bells into warp points.
 
 ## How it plays
 
@@ -29,10 +29,11 @@ Bells can't be crafted, so in survival nearly every bell you find will be a vill
 
 ## Requirements
 
-- Minecraft Java 26.1, 26.1.1 or 26.1.2
-- Fabric Loader 0.18.4+
-- [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) (0.145.1+26.1 or newer)
-- Java 25
+- Minecraft Java 26.1, 26.1.1 or 26.1.2, and Java 25
+- One of:
+  - **Fabric:** Fabric Loader 0.18.4+ and [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) 0.145.1+26.1 or newer
+  - **NeoForge:** NeoForge 26.1.2.71 or newer (Minecraft 26.1.2 only)
+  - **Forge:** Forge 64.1.0 or newer (Minecraft 26.1.2 only)
 
 The mod must be installed on **both** the client and the server (or just the client in singleplayer).
 
@@ -41,27 +42,35 @@ The mod must be installed on **both** the client and the server (or just the cli
 You need JDK 25. From this folder run:
 
 ```
-./gradlew build        # macOS / Linux
-gradlew.bat build      # Windows
+./gradlew build             # Fabric and NeoForge
+./gradlew -p forge build    # Forge (a separate build, so the loaders' build tools don't clash)
 ```
 
-The mod jar is written to `build/libs/bell-warps-1.0.0+26.1.jar` (ignore the `-sources` jar). Put it in your `.minecraft/mods` folder along with Fabric API.
+On Windows use `gradlew.bat` instead of `./gradlew`. The jars are written to:
 
-To test in a dev client: `./gradlew runClient`.
+- `fabric/build/libs/bell-warps-fabric-1.0.0+26.1.jar`
+- `neoforge/build/libs/bell-warps-neoforge-1.0.0+26.1.jar`
+- `forge/build/libs/bell-warps-forge-1.0.0+26.1.jar`
+
+Ignore the `-sources` jars. GitHub builds all three on every push and offers them as one download.
 
 ## Project layout
 
 ```
-src/main/java/com/zacmods/bellwarps/
-  BellWarps.java            Mod entry point: bell clicks, packet handlers
-  BellWarp.java             One saved bell (dimension, position, name) and its codecs
-  BellWarpsData.java        Every player's bell list, saved with the world
-  WarpTeleporter.java       Teleporting, safe-spot search, cooldowns
-  BellWarpsConfig.java      config/bellwarps.json
-  network/BellWarpsPayloads.java   All client/server packets
-src/client/java/com/zacmods/bellwarps/client/
-  BellWarpsClient.java      Keybind, packet receiver, client-side bell click
-  BellWarpScreen.java       The warp menu
+common/       Shared code and assets, compiled into every loader's jar
+  src/main/java/com/zacmods/bellwarps/
+    BellWarps.java            Server logic: bell clicks, packet handlers
+    BellWarp.java             One saved bell (dimension, position, name) and its codecs
+    BellWarpsData.java        Every player's bell list, saved with the world
+    WarpTeleporter.java       Teleporting, safe-spot search, cooldowns
+    BellWarpsConfig.java      config/bellwarps.json
+    network/BellWarpsPayloads.java   All client/server packets
+    platform/                 The small interface each loader fills in
+    client/BellWarpsClient.java      Key, warp list, client-side bell click
+    client/BellWarpScreen.java       The warp menu
+fabric/       Fabric entry points, fabric.mod.json
+neoforge/     NeoForge entry points, neoforge.mods.toml
+forge/        Forge entry points, mods.toml (separate Gradle build)
 ```
 
 ## License
