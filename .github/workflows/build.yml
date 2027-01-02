@@ -45,3 +45,46 @@ jobs:
             neoforge/build/libs/*.jar
             forge/build/libs/*.jar
             !**/*-sources.jar
+
+  # Starts Forge with the finished jar and checks that the game loads the mod's text and icon.
+  forge_check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        forge: ['26.2-65.1.0']
+    name: forge check ${{ matrix.forge }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build the Forge jar
+        run: |
+          chmod +x gradlew
+          ./gradlew -p forge assemble
+          mkdir -p .github/forge-check/run/mods
+          cp $(ls forge/build/libs/*.jar | grep -v sources) .github/forge-check/run/mods/
+          ls -l .github/forge-check/run/mods
+
+      - name: Install a virtual display and software graphics
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb mesa-vulkan-drivers libgl1-mesa-dri
+
+      - name: Start the game and check the mod's files load
+        run: |
+          xvfb-run -a -s "-screen 0 1280x720x24" timeout 300 ./gradlew -p .github/forge-check runClient -Pforge=${{ matrix.forge }} > client.log 2>&1 || true
+          echo "---- lines about the mod ----"
+          grep -iE "bellwarps|bell-warps|ResourceManager" client.log | cut -c1-400 | head -30 || true
+          echo "---- end of log ----"
+          tail -15 client.log | cut -c1-300
+          if grep -i "Missing metadata in pack mod:bellwarps" client.log; then
+            echo "::error::Forge is ignoring the mod's text and icon"; exit 1
+          fi
+          # This Forge version bundles every mod's files as "mod_resources".
+          grep "Reloading ResourceManager" client.log | grep -q mod_resources

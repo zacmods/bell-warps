@@ -1,0 +1,32 @@
+// An empty Forge project that starts the game with the finished jar in its mods folder, the way a player
+// would. Used by the forge_check job in .github/workflows/build.yml.
+plugins {
+	id 'java'
+	id 'net.minecraftforge.gradle' version '[7.0.17,8)'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(25)
+
+minecraft {
+	runs {
+		configureEach {
+			workingDir = layout.projectDirectory.dir('run')
+		}
+
+		register('client') {
+			// Lets the game start on a computer with only software graphics, like GitHub's.
+			systemProperty 'renderpearl.vulkan.allowcpudevice', 'true'
+		}
+	}
+}
+
+repositories {
+	minecraft.mavenizer(it)
+	maven fg.forgeMaven
+	maven fg.minecraftLibsMaven
+	mavenCentral()
+}
+
+dependencies {
+	implementation minecraft.dependency("net.minecraftforge:forge:${project.property('forge')}")
+}
