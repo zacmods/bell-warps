@@ -48,9 +48,9 @@ You need JDK 25. From this folder run:
 
 On Windows use `gradlew.bat` instead of `./gradlew`. The jars are written to:
 
-- `fabric/build/libs/bell-warps-fabric-1.0.0+26.3.jar`
-- `neoforge/build/libs/bell-warps-neoforge-1.0.0+26.3.jar`
-- `forge/build/libs/bell-warps-forge-1.0.0+26.3.jar`
+- `fabric/build/libs/bell-warps-fabric-1.0.1+26.3.jar`
+- `neoforge/build/libs/bell-warps-neoforge-1.0.1+26.3.jar`
+- `forge/build/libs/bell-warps-forge-1.0.1+26.3.jar`
 
 Ignore the `-sources` jars. GitHub builds all three on every push and offers them as one download.
 
